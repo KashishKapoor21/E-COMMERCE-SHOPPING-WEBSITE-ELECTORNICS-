@@ -2,18 +2,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-
+const img = (path) => import.meta.env.BASE_URL + path;
 function Home() {
   const { addToCart } = useCart();
 
-  const slides = [
-    { name: "Smartphones", image: "/images/phone.jpeg" },
-    { name: "Laptops", image: "/images/laptop.jpeg" },
-    { name: "Televisions", image: "/images/tv.jpeg" },
-    { name: "Audio", image: "/images/headphones.jpeg" },
-    { name: "Cameras", image: "/images/camera.jpeg" },
-    { name: "Wearables", image: "/images/smartwatch.jpeg" }
-  ];
+const slides = [
+  { name: "Smartphones", image: img("images/phone.jpeg") },
+  { name: "Laptops", image: img("images/laptop.jpeg") },
+  { name: "Televisions", image: img("images/tv.jpeg") },
+  { name: "Audio", image: img("images/headphones.jpeg") },
+  { name: "Cameras", image: img("images/camera.jpeg") },
+  { name: "Wearables", image: img("images/smartwatch.jpeg") }
+];
 
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -55,7 +55,7 @@ useEffect(() => {
       name: "iPhone 15 Pro",
       category: "Smartphones",
       price: 129999,
-      image: "/images/phone.jpeg",
+      image: img("images/phone.jpeg"),  
       badge: "POPULAR"
     },
     {
@@ -63,7 +63,7 @@ useEffect(() => {
       name: "MacBook Air M3",
       category: "Laptops",
       price: 114900,
-      image: "/images/laptop.jpeg",
+      image: img("images/laptop.jpeg"),
       badge: "NEW"
     },
     {
@@ -71,7 +71,7 @@ useEffect(() => {
       name: "Sony WH-1000XM5",
       category: "Headphones",
       price: 29990,
-      image: "/images/headphones.jpeg",
+      image: img("images/headphones.jpeg"),
       badge: "BEST SELLER"
     },
     {
@@ -79,7 +79,7 @@ useEffect(() => {
       name: "Apple Watch Series 10",
       category: "Smartwatches",
       price: 46900,
-      image: "/images/smartwatch.jpeg",
+     image: img("images/smartwatch.jpeg"),
       badge: "NEW"
     }
   ];
