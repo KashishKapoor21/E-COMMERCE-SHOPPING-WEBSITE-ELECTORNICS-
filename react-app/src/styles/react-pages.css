@@ -1,0 +1,161 @@
+
+/* SEARCH PAGE - ORIGINAL ELECTROMART STYLE */
+
+.electromart-search-page {
+  width: 86%;
+  margin: auto;
+  min-height: calc(100vh - 86px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 0;
+}
+
+.electromart-search-box {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+}
+
+.search-small-heading {
+  color: rgb(32, 110, 198);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.electromart-search-box h1 {
+  font-size: 62px;
+  letter-spacing: -3px;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+.electromart-search-box h1 span {
+  color: rgb(32, 110, 198);
+}
+
+.electromart-search-box > p {
+  color: #555;
+  font-size: 16px;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.electromart-search-bar {
+  width: 100%;
+  display: flex;
+  background: white;
+  border: 1px solid #222;
+  height: 58px;
+}
+
+.electromart-search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 0 20px;
+  font-size: 15px;
+  background: white;
+}
+
+.electromart-search-bar button {
+  width: 65px;
+  flex-shrink: 0;
+  border: none;
+  background: rgb(32, 110, 198);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.electromart-search-bar button:hover {
+  background: rgb(25, 90, 170);
+}
+
+.quick-title {
+  text-align: left;
+  margin-top: 30px;
+  margin-bottom: 12px;
+  color: rgb(32, 110, 198);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.electromart-quick-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.electromart-quick-search button {
+  padding: 10px 17px;
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.3);
+  color: #111;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.electromart-quick-search button:hover {
+  background: rgb(32, 110, 198);
+  color: white;
+  border-color: rgb(32, 110, 198);
+}
+
+.search-error {
+  margin-top: 12px;
+  color: rgb(32, 110, 198);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.search-back-home {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 22px;
+  background: #111;
+  color: white !important;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.search-back-home:hover {
+  background: rgb(32, 110, 198);
+}
+
+@media (max-width: 900px) {
+  .electromart-search-box h1 {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .electromart-search-page {
+    width: 92%;
+  }
+
+  .electromart-search-box h1 {
+    font-size: 42px;
+  }
+
+  .electromart-search-box > p {
+    font-size: 14px;
+  }
+
+  .electromart-search-bar {
+    height: 52px;
+  }
+
+  .electromart-search-bar input {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .electromart-search-bar button {
+    width: 55px;
+  }
+}

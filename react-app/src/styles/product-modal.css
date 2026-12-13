@@ -1,0 +1,96 @@
+
+.react-product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.react-product-modal .modal-content {
+  position: relative;
+  width: 95%;
+  max-width: 1000px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #f4d86d;
+  color: #111;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.react-product-modal .modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 2;
+  font-size: 30px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.react-product-modal .modal-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.react-product-modal .modal-image img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+}
+
+.react-product-modal .modal-details {
+  padding: 35px;
+}
+
+.react-product-modal .modal-details h2 {
+  margin-bottom: 15px;
+}
+
+.react-product-modal .modal-details p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.react-product-modal .specifications {
+  margin-top: 25px;
+}
+
+.react-product-modal .spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.react-product-modal .modal-details button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #111;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .react-product-modal .modal-content {
+    grid-template-columns: 1fr;
+  }
+
+  .react-product-modal .modal-image img {
+    max-height: 250px;
+  }
+
+  .react-product-modal .modal-details {
+    padding: 20px;
+  }
+}
