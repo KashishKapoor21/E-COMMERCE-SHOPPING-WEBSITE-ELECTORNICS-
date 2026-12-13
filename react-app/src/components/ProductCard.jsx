@@ -7,23 +7,28 @@ function ProductCard({ product }) {
   const { addToCart } = useCart();
   const [showModal, setShowModal] = useState(false);
 
-  const imageUrl = product.image.startsWith("http")
-    ? product.image
-    : import.meta.env.BASE_URL + product.image.replace(/^\/+/, "");
+  // Image path is already fixed in products.js
+  const imageUrl = product.image;
 
   return (
     <>
-      <div className="product-card" onClick={() => setShowModal(true)}>
+      <div
+        className="product-card"
+        onClick={() => setShowModal(true)}
+      >
         <img
           src={imageUrl}
           alt={product.name}
-          onError={(e) => {
+          onError={() => {
             console.error("Image not found:", imageUrl);
           }}
         />
 
         <h3>{product.name}</h3>
-        <p>₹{product.price?.toLocaleString("en-IN")}</p>
+
+        <p>
+          ₹{product.price?.toLocaleString("en-IN")}
+        </p>
 
         <button
           onClick={(e) => {
@@ -53,25 +58,34 @@ function ProductCard({ product }) {
             </button>
 
             <div className="modal-image">
-              <img src={imageUrl} alt={product.name} />
+              <img
+                src={imageUrl}
+                alt={product.name}
+              />
             </div>
 
             <div className="modal-details">
               <h2>{product.name}</h2>
+
               <p>{product.category}</p>
+
               <p>{product.description}</p>
 
-              <h2>₹{product.price?.toLocaleString("en-IN")}</h2>
+              <h2>
+                ₹{product.price?.toLocaleString("en-IN")}
+              </h2>
 
               <h3>Specifications</h3>
 
               {product.specifications &&
-                Object.entries(product.specifications).map(([key, value]) => (
-                  <div className="spec-row" key={key}>
-                    <span>{key}</span>
-                    <strong>{value}</strong>
-                  </div>
-                ))}
+                Object.entries(product.specifications).map(
+                  ([key, value]) => (
+                    <div className="spec-row" key={key}>
+                      <span>{key}</span>
+                      <strong>{value}</strong>
+                    </div>
+                  )
+                )}
 
               <button
                 onClick={() => {
