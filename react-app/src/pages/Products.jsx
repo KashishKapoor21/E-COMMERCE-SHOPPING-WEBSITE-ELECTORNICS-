@@ -1,139 +1,105 @@
+import { useState } from "react";
+import { useCart } from "../context/CartContext";
+import "../styles/product-modal.css";
 
-import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import ProductCard from "../components/ProductCard";
-import products from "../data/products";
+function ProductCard({ product }) {
+  const { addToCart } = useCart();
+  const [showModal, setShowModal] = useState(false);
 
-// Available categories
-
-const categories = [
-  "All",
-  "Smartphones",
-  "Laptops",
-  "Audio",
-  "Wearables",
-  "Cameras",
-  "Accessories"
-];
-
-const categoryMap = {
-  All: [],
-  Smartphones: ["Smartphones"],
-  Laptops: ["Laptops"],
-  Audio: ["Headphones", "Earbuds"],
-  Wearables: ["Smartwatches", "Fitness"],
-  Cameras: ["Cameras"],
-  Accessories: ["Accessories"]
-};
-
-function Products() {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const [search, setSearch] = useState(
-    searchParams.get("search") || ""
-  );
-
-  // Selected category from URL
-  const selectedCategory = categories.includes(
-    searchParams.get("category")
-  )
-    ? searchParams.get("category")
-    : "All";
-
-  // Search and category filtering
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
-      const searchText = search.trim().toLowerCase();
-
-      // Match product name, subcategory or main category
-      const matchesSearch =
-        product.name.toLowerCase().includes(searchText) ||
-        product.category.toLowerCase().includes(searchText) ||
-        Object.entries(categoryMap).some(
-          ([category, subcategories]) =>
-            category !== "All" &&
-            category.toLowerCase().includes(searchText) &&
-            subcategories.includes(product.category)
-        );
-
-      // Match selected dropdown category
-      const matchesCategory =
-        selectedCategory === "All" ||
-        categoryMap[selectedCategory].includes(
-          product.category
-        );
-
-      return matchesSearch && matchesCategory;
-    });
-  }, [search, selectedCategory]);
-
-  // Handle category dropdown
-  function handleCategoryChange(event) {
-    const value = event.target.value;
-
-    const params = new URLSearchParams(searchParams);
-
-    if (value === "All") {
-      params.delete("category");
-    } else {
-      params.set("category", value);
-    }
-
-    setSearchParams(params);
-  }
+  // Image path is already fixed in products.js
+  const imageUrl = product.image;
 
   return (
-    <main className="section">
-      <div className="section-top">
-        <div>
-          <span className="section-label">
-            OUR COLLECTION
-          </span>
-
-          <h2>Explore Products</h2>
-
-          <p>
-            Find the right technology for your everyday needs.
-          </p>
-        </div>
-      </div>
-
-      <div className="products-controls">
-        <input
-          type="search"
-          placeholder="Search products..."
-          value={search}
-          onChange={(event) =>
-            setSearch(event.target.value)
-          }
+    <>
+      <div
+        className="product-card"
+        onClick={() => setShowModal(true)}
+      >
+        <img
+          src={imageUrl}
+          alt={product.name}
+          onError={() => {
+            console.error("Image not found:", imageUrl);
+          }}
         />
 
-        <select
-          value={selectedCategory}
-          onChange={handleCategoryChange}
+        <h3>{product.name}</h3>
+
+        <p>
+          ₹{product.price?.toLocaleString("en-IN")}
+        </p>
+
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            addToCart(product);
+            alert("Added to cart!");
+          }}
         >
-          {categories.map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
+          Add to Cart
+        </button>
       </div>
 
-      <div className="product-grid">
-        {filteredProducts.length > 0 ? (
-          filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
-          ))
-        ) : (
-          <p>No products found. Try another search.</p>
-        )}
-      </div>
-    </main>
+      {showModal && (
+        <div
+          className="react-product-modal"
+          onClick={() => setShowModal(false)}
+        >
+          <div
+            className="modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              onClick={() => setShowModal(false)}
+            >
+              ×
+            </button>
+
+            <div className="modal-image">
+              <img
+                src={imageUrl}
+                alt={product.name}
+              />
+            </div>
+
+            <div className="modal-details">
+              <h2>{product.name}</h2>
+
+              <p>{product.category}</p>
+
+              <p>{product.description}</p>
+
+              <h2>
+                ₹{product.price?.toLocaleString("en-IN")}
+              </h2>
+
+              <h3>Specifications</h3>
+
+              {product.specifications &&
+                Object.entries(product.specifications).map(
+                  ([key, value]) => (
+                    <div className="spec-row" key={key}>
+                      <span>{key}</span>
+                      <strong>{value}</strong>
+                    </div>
+                  )
+                )}
+
+              <button
+                onClick={() => {
+                  addToCart(product);
+                  setShowModal(false);
+                }}
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
-export default Products;
+export default ProductCard;
