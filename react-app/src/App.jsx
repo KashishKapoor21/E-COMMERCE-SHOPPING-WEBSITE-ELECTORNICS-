@@ -19,7 +19,7 @@ import BuyNow from "./pages/BuyNow";
 function App() {
   return (
     <CartProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Navbar />
 
         <Routes>
