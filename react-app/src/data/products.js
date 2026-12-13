@@ -262,8 +262,14 @@ const productSpecifications = {
   24: { Type: "Portable power accessory", Feature: "Portable power", Use: "Powering devices" }
 };
 
+// FIX IMAGE PATHS FOR GITHUB PAGES
+const baseProducts = products.map((product) => ({
+  ...product,
+  image: import.meta.env.BASE_URL + product.image.replace(/^\/+/, "")
+}));
+
 // ADD SPECIFICATIONS TO EACH PRODUCT
-const updatedProducts = products.map((product) => ({
+const updatedProducts = baseProducts.map((product) => ({
   ...product,
   specifications: productSpecifications[product.id]
 }));
